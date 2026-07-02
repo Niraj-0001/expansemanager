@@ -1,5 +1,5 @@
-@import "tailwindcss";
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -280,47 +280,16 @@ html {
   --border-light: #e5e7eb;
 }
 
-/* Ensure consistent text colors in white theme */
-.light h1,
-.light h2,
-.light h3,
-.light h4,
-.light h5,
-.light h6 {
-  @apply text-gray-900;
+/* Global placeholder styling with correct contrast */
+::placeholder {
+  color: #6b7280 !important; /* gray-500 (good light theme contrast) */
+  opacity: 1;
 }
 
-.light p,
-.light span,
-.light div {
-  @apply text-gray-900;
+.dark ::placeholder {
+  color: #9ca3af !important; /* gray-400 (good dark theme contrast) */
 }
 
-/* Override dark text colors in light theme */
-.light .text-neutral-900,
-.light .text-neutral-800,
-.light .text-gray-900 {
-  @apply text-gray-900;
-}
-
-.light .text-neutral-600,
-.light .text-gray-600 {
-  @apply text-gray-700;
-}
-
-.light .text-neutral-500,
-.light .text-gray-500 {
-  @apply text-gray-600;
-}
-
-/* Button styling for light theme */
-.light button {
-  @apply bg-white border-gray-200 text-gray-900;
-}
-
-.light button:hover {
-  @apply bg-gray-50 border-gray-300;
-}
 
 /* Accessibility - Focus states */
 *:focus-visible {

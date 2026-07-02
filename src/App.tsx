@@ -324,11 +324,11 @@ export default function App() {
               </div>
 
               {/* Responsive Navigation Pill Bar */}
-              <div className="flex bg-neutral-100 dark:bg-zinc-950 p-1.5 rounded-xl self-start md:self-center border border-neutral-200 dark:border-zinc-900">
+              <div className="flex flex-wrap sm:flex-nowrap gap-1 bg-neutral-100 dark:bg-zinc-950 p-1 rounded-xl w-full sm:w-auto justify-start border border-neutral-200 dark:border-zinc-900">
                 <button
                   onClick={() => setActiveTab("history")}
                   id="tab-btn-history"
-                  className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${activeTab === "history"
+                  className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${activeTab === "history"
                       ? "bg-white dark:bg-zinc-800 text-neutral-900 dark:text-zinc-100 shadow-sm"
                       : "text-neutral-500 hover:text-neutral-900 dark:text-zinc-400 dark:hover:text-zinc-200"
                     }`}
@@ -339,7 +339,7 @@ export default function App() {
                 <button
                   onClick={() => setActiveTab("budgets")}
                   id="tab-btn-budgets"
-                  className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${activeTab === "budgets"
+                  className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${activeTab === "budgets"
                       ? "bg-white dark:bg-zinc-800 text-neutral-900 dark:text-zinc-100 shadow-sm"
                       : "text-neutral-500 hover:text-neutral-900 dark:text-zinc-400 dark:hover:text-zinc-200"
                     }`}
@@ -350,7 +350,7 @@ export default function App() {
                 <button
                   onClick={() => setActiveTab("insights")}
                   id="tab-btn-insights"
-                  className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${activeTab === "insights"
+                  className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${activeTab === "insights"
                       ? "bg-white dark:bg-zinc-800 text-neutral-900 dark:text-zinc-100 shadow-sm"
                       : "text-neutral-500 hover:text-neutral-900 dark:text-zinc-400 dark:hover:text-zinc-200"
                     }`}
@@ -361,7 +361,7 @@ export default function App() {
                 <button
                   onClick={() => setActiveTab("coach")}
                   id="tab-btn-coach"
-                  className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${activeTab === "coach"
+                  className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${activeTab === "coach"
                       ? "bg-white dark:bg-zinc-800 text-neutral-900 dark:text-zinc-100 shadow-sm"
                       : "text-neutral-500 hover:text-neutral-900 dark:text-zinc-400 dark:hover:text-zinc-200"
                     }`}

@@ -79,7 +79,7 @@ export default function MetricCard({ title, value, subtitle, type }: MetricCardP
           </span>
         </div>
         {subtitle && (
-          <p className="mt-1.5 text-[10px] text-neutral-400 dark:text-zinc-500 font-medium">
+          <p className="mt-1.5 text-[10px] text-neutral-500 dark:text-zinc-500 font-medium">
             {subtitle}
           </p>
         )}

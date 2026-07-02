@@ -199,7 +199,7 @@ export default function TransactionForm({ onAddTransaction, onCancel }: Transact
           <label className="block text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-2">
             Category
           </label>
-          <div className="grid grid-cols-4 gap-2">
+          <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
             {filteredCategories.map((c) => {
               const isSelected = category === c.id;
               return (
@@ -225,7 +225,7 @@ export default function TransactionForm({ onAddTransaction, onCancel }: Transact
         </div>
 
         {/* Date & Payment Method Row */}
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label className="block text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-1 flex items-center gap-1">
               <Calendar className="w-3.5 h-3.5 text-neutral-400" />

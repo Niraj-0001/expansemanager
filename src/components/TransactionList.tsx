@@ -311,12 +311,12 @@ export default function TransactionList({ transactions, onDeleteTransaction }: T
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 w-full sm:w-auto">
           {/* PDF Export Button */}
           <button
             onClick={exportToPDF}
             id="export-pdf-btn"
-            className="flex items-center gap-2 px-3.5 py-1.5 bg-neutral-900 hover:bg-neutral-800 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-white rounded-xl text-xs font-semibold cursor-pointer shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-all"
+            className="flex items-center justify-center gap-2 px-3.5 py-1.5 bg-neutral-900 hover:bg-neutral-800 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-white rounded-xl text-xs font-semibold cursor-pointer shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-all w-full sm:w-auto"
             title="Export to PDF"
           >
             <Download className="w-3.5 h-3.5 text-emerald-400" />
@@ -324,11 +324,11 @@ export default function TransactionList({ transactions, onDeleteTransaction }: T
           </button>
 
           {/* Quick Type Filter Pill Buttons */}
-          <div className="flex bg-neutral-100 dark:bg-neutral-800/60 p-1 rounded-xl">
+          <div className="flex bg-neutral-100 dark:bg-neutral-800/60 p-1 rounded-xl w-full sm:w-auto justify-between">
             <button
               id="filter-type-all"
               onClick={() => setTypeFilter("all")}
-              className={`px-3 py-1 text-xs font-semibold rounded-lg transition-all ${
+              className={`flex-1 sm:flex-none px-3 py-1 text-xs font-semibold rounded-lg transition-all ${
                 typeFilter === "all"
                   ? "bg-white dark:bg-zinc-700 text-neutral-950 dark:text-white shadow-sm"
                   : "text-neutral-500 hover:text-neutral-900 dark:hover:text-white"
@@ -339,7 +339,7 @@ export default function TransactionList({ transactions, onDeleteTransaction }: T
             <button
               id="filter-type-expense"
               onClick={() => setTypeFilter("expense")}
-              className={`px-3 py-1 text-xs font-semibold rounded-lg transition-all ${
+              className={`flex-1 sm:flex-none px-3 py-1 text-xs font-semibold rounded-lg transition-all ${
                 typeFilter === "expense"
                   ? "bg-white dark:bg-zinc-700 text-rose-600 dark:text-rose-400 shadow-sm"
                   : "text-neutral-500 hover:text-neutral-950 dark:hover:text-white"
@@ -350,7 +350,7 @@ export default function TransactionList({ transactions, onDeleteTransaction }: T
             <button
               id="filter-type-income"
               onClick={() => setTypeFilter("income")}
-              className={`px-3 py-1 text-xs font-semibold rounded-lg transition-all ${
+              className={`flex-1 sm:flex-none px-3 py-1 text-xs font-semibold rounded-lg transition-all ${
                 typeFilter === "income"
                   ? "bg-white dark:bg-zinc-700 text-emerald-600 dark:text-emerald-400 shadow-sm"
                   : "text-neutral-500 hover:text-neutral-950 dark:hover:text-white"
@@ -533,7 +533,7 @@ export default function TransactionList({ transactions, onDeleteTransaction }: T
                     <td className="py-3.5 pl-4 text-right">
                       <button
                         onClick={() => onDeleteTransaction(tx.id)}
-                        className="p-1.5 text-neutral-400 hover:text-rose-600 dark:hover:text-rose-400 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-all opacity-0 group-hover:opacity-100 md:opacity-100"
+                        className="p-1.5 text-neutral-500 hover:text-rose-600 dark:text-zinc-400 dark:hover:text-rose-400 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-all opacity-100 lg:opacity-0 lg:group-hover:opacity-100"
                         title="Delete transaction"
                         id={`delete-btn-${tx.id}`}
                       >
