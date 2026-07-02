@@ -1,0 +1,6 @@
+{
+  "name": "Expense Manager",
+  "description": "A stylish, modern, and fully-featured expense manager with smart AI budgeting advice, natural language expense logging, and interactive financial charts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

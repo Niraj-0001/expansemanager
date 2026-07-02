@@ -1,0 +1,336 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", var(--font-sans);
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Base custom resets and styling */
+body {
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  @apply bg-white text-gray-900;
+}
+
+html {
+  color-scheme: light;
+}
+
+
+/* Styled Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(16, 185, 129, 0.3);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.6);
+}
+
+/* Card Selector with Glassmorphism */
+.expanse-card {
+  border-radius: 20px;
+  border-width: 1px;
+  padding: 1.5rem;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background-color: #ffffff;
+  border-color: #e5e7eb;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.expanse-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+/* Alternative dark styles preserved */
+.dark .expanse-card {
+  background-color: rgba(9, 9, 11, 0.45);
+  border-color: rgba(39, 39, 42, 0.5);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.02);
+}
+
+.dark .expanse-card:hover {
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+  border-color: rgba(16, 185, 129, 0.2);
+}
+
+/* 7-Day Trend and Category Chart */
+.trend-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.trend-bar-wrapper {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  gap: 8px;
+  min-height: 150px;
+  margin: 1rem 0;
+}
+
+.trend-bar {
+  flex: 1;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  min-height: 12px;
+}
+
+.trend-bar.bar-highest {
+  background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+  box-shadow: 0 4px 20px rgba(16, 185, 129, 0.25);
+}
+
+.trend-bar.bar-normal {
+  background-color: #e5e7eb;
+}
+
+.trend-bar.bar-normal:hover {
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.4) 0%, rgba(5, 150, 105, 0.4) 100%);
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.15);
+}
+
+.dark .trend-bar.bar-normal {
+  background-color: rgba(39, 39, 42, 0.7);
+}
+
+/* Custom UPI option badge */
+.upi-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background-color: rgba(14, 165, 233, 0.08);
+  color: #0284c7;
+  border: 1px solid rgba(14, 165, 233, 0.15);
+  font-size: 8.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 1px 5px;
+  border-radius: 9999px;
+  font-family: var(--font-display);
+}
+
+/* Animations */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-slideDown {
+  animation: slideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-in-out forwards;
+}
+
+/* Premium Form Input Classes */
+.premium-input {
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.75rem;
+  border-radius: 12px;
+  border-width: 1px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+  background-color: #f9fafb;
+  border-color: #d1d5db;
+  color: #111827;
+}
+
+.premium-input:focus {
+  border-color: rgba(16, 185, 129, 0.6);
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.1);
+  background-color: #ffffff;
+}
+
+.premium-input::placeholder {
+  color: #9ca3af;
+}
+
+.dark .premium-input {
+  background-color: rgba(9, 9, 11, 0.5);
+  border-color: rgba(39, 39, 42, 0.8);
+  color: #fafafa;
+}
+
+.dark .premium-input:focus {
+  border-color: rgba(16, 185, 129, 0.6);
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.3);
+}
+
+/* Responsive Design Enhancements */
+@media (max-width: 640px) {
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  
+  .expanse-card {
+    padding: 1rem;
+    border-radius: 16px;
+  }
+  
+  .trend-bar-wrapper {
+    gap: 6px;
+    min-height: 120px;
+  }
+  
+  .premium-input {
+    font-size: 0.875rem;
+    padding: 0.75rem 0.875rem;
+  }
+  
+  /* Improved mobile spacing */
+  main {
+    gap: 1rem;
+  }
+  
+  /* Better mobile readability */
+  h1, h2, h3 {
+    font-size: 1.25rem;
+  }
+  
+  /* Mobile-friendly buttons */
+  button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Stack navigation on mobile */
+  nav {
+    height: auto;
+    padding: 1rem 0.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
+  
+  /* Tablet responsive adjustments */
+  .expanse-card {
+    padding: 1.25rem;
+  }
+}
+
+/* Improved responsiveness for small screens */
+@media (max-width: 480px) {
+  /* Extra small text sizing for very small screens */
+  .text-xs {
+    font-size: 0.7rem;
+  }
+  
+  .text-sm {
+    font-size: 0.8rem;
+  }
+  
+  /* Reduce padding on cards */
+  .expanse-card {
+    padding: 0.75rem;
+  }
+  
+  /* Better spacing for tabs */
+  .flex.gap-1\.5 {
+    gap: 0.5rem;
+  }
+  
+  /* Improve form spacing */
+  .space-y-4 > * + * {
+    margin-top: 1rem;
+  }
+}
+
+/* Light theme improvements */
+.light {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f9fafb;
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+  --border-light: #e5e7eb;
+}
+
+/* Ensure consistent text colors in white theme */
+.light h1,
+.light h2,
+.light h3,
+.light h4,
+.light h5,
+.light h6 {
+  @apply text-gray-900;
+}
+
+.light p,
+.light span,
+.light div {
+  @apply text-gray-900;
+}
+
+/* Override dark text colors in light theme */
+.light .text-neutral-900,
+.light .text-neutral-800,
+.light .text-gray-900 {
+  @apply text-gray-900;
+}
+
+.light .text-neutral-600,
+.light .text-gray-600 {
+  @apply text-gray-700;
+}
+
+.light .text-neutral-500,
+.light .text-gray-500 {
+  @apply text-gray-600;
+}
+
+/* Button styling for light theme */
+.light button {
+  @apply bg-white border-gray-200 text-gray-900;
+}
+
+.light button:hover {
+  @apply bg-gray-50 border-gray-300;
+}
+
+/* Accessibility - Focus states */
+*:focus-visible {
+  outline-offset: 2px;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #10b981;
+  outline-offset: 2px;
+}
