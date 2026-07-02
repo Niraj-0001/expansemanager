@@ -208,17 +208,7 @@ export default function App() {
 
         {/* User profile card & Plan details */}
         <div className="flex items-center gap-3 md:gap-4">
-          {/* Theme Toggler */}
-          <button
-            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-            className="p-2 rounded-xl bg-neutral-100 hover:bg-neutral-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-neutral-200/60 dark:border-zinc-800/40 text-neutral-600 dark:text-zinc-400 hover:text-neutral-900 dark:hover:text-white transition-all shadow-sm cursor-pointer hover:scale-105"
-            id="theme-toggler-btn"
-            title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
-          >
-            {theme === "dark" ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-indigo-600" />}
-          </button>
-
-          <div className="flex items-center gap-3 border-l border-neutral-200 dark:border-zinc-800 pl-3 md:pl-4">
+          <div className="flex items-center gap-3">
             <div className="hidden sm:block text-right">
               <p className="text-[9px] text-emerald-600 dark:text-emerald-500 font-bold uppercase tracking-widest font-mono leading-none mb-1">Premium Workspace</p>
               <p className="text-xs font-semibold text-neutral-900 dark:text-zinc-200">Niraj Sahani</p>
